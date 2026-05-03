@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-brand-pink: #FF6A97;
+  --color-brand-pink-dark: #FA036B;
+  --color-brand-dark: #2B161B;
+  --color-brand-gray-dark: #645659;
+  --color-brand-light-bg: #F8F3F5;
+  --color-brand-gray: #4B4F58;
+  --color-brand-light-gray: #F6F7F8;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-work-sans);
+  --font-serif: var(--font-dm-serif);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
