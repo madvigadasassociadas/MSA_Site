@@ -13,7 +13,7 @@ export default function Hero() {
       <div className="hidden lg:block absolute inset-y-0 right-0 w-[46%]">
         <Image
           src="/images/team/glaucia.jpg"
-          alt="Gláucia Miranda Pires, advogada de família, sentada em seu escritório"
+          alt="Gláucia Miranda Pires, advogada, sentada em seu escritório"
           fill
           sizes="46vw"
           className="object-cover object-[center_18%]"
@@ -38,24 +38,17 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className="mt-8 text-[1.05rem] lg:text-lg leading-relaxed text-on-plum medida">
-            Sou <strong className="font-semibold text-white">Gláucia
-            Miranda Pires</strong>, advogada de família em Curitiba. Cuido de
-            divórcio, guarda, pensão, inventário e medidas protetivas. Explico
-            tudo sem juridiquês, e você sempre sabe em que pé está o seu caso.
-          </p>
-
-          <div className="mt-10 flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <div className="mt-12 flex flex-col sm:flex-row gap-3 sm:gap-4">
             <BotaoWhatsApp variant="zap" size="lg">
               Quero falar sobre o meu caso
             </BotaoWhatsApp>
             <BotaoWhatsApp
               variant="contornoClaro"
               size="lg"
-              href="#como-funciona"
+              href="#situacoes"
               comIcone={false}
             >
-              Ver como funciona
+              Ver como posso ajudar
             </BotaoWhatsApp>
           </div>
         </div>
@@ -65,7 +58,7 @@ export default function Hero() {
       <div className="lg:hidden relative h-[62vh] min-h-[380px] w-full">
         <Image
           src="/images/team/glaucia.jpg"
-          alt="Gláucia Miranda Pires, advogada de família, sentada em seu escritório"
+          alt="Gláucia Miranda Pires, advogada, sentada em seu escritório"
           fill
           sizes="100vw"
           className="object-cover object-[center_15%]"

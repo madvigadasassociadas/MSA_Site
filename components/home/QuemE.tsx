@@ -39,25 +39,42 @@ export default function QuemE() {
 
           <div className="lg:pt-6">
             <h2 className="font-serif text-[clamp(1.9rem,4vw,2.9rem)] leading-[1.12] tracking-[-0.02em] text-ink-strong">
-              Quem vai cuidar do seu caso
+              Mais do que questões jurídicas, existem pessoas por trás de cada
+              caso
             </h2>
 
             <div className="mt-7 space-y-6 text-[1.05rem] lg:text-lg leading-relaxed text-ink medida">
               <p>
-                Advogo há quinze anos e, nesse tempo, aprendi que quase ninguém
-                chega até mim por causa de uma dúvida jurídica. Chega por causa
-                de uma noite mal dormida.
+                Aprendi, ao longo da minha trajetória, que quase ninguém procura
+                uma advogada apenas porque tem uma dúvida jurídica. Muitas vezes,
+                a procura acontece quando uma situação já se tornou uma
+                preocupação, trouxe insegurança ou até noites mal dormidas.
               </p>
               <p>
-                Direito de família é a área em que a técnica sozinha não
-                resolve. Do outro lado da mesa não há um processo: há alguém
-                decidindo como vai ser o resto da própria vida, e muitas vezes a
-                dos filhos. Isso muda a forma de trabalhar.
+                No Direito de Família, a técnica é indispensável, mas, sozinha,
+                não basta. Por trás de cada processo existem pessoas tomando
+                decisões que podem impactar o próprio futuro e, muitas vezes, o
+                de seus filhos. Por isso, acredito em uma advocacia que una
+                conhecimento jurídico, clareza e acolhimento, respeitando a
+                realidade e as particularidades de cada família.
               </p>
               <p>
-                Por isso trabalho com poucos casos por vez. Você fala comigo, e
-                não com um estagiário que nunca leu o seu processo. E recebe
-                notícia sem precisar cobrar.
+                No Direito Empresarial, vejo uma necessidade igualmente
+                importante: tornar a orientação jurídica mais próxima e
+                acessível a quem empreende. Contratos, cobranças, questões
+                societárias e outras situações do dia a dia de uma empresa podem
+                se tornar complexas e gerar insegurança, especialmente quando o
+                empresário precisa tomar decisões sem ter com quem dividir essas
+                dúvidas.
+              </p>
+              <p>
+                É nesse momento que a advocacia deve estar presente: não apenas
+                para solucionar problemas quando eles surgem, mas também para
+                orientar, prevenir riscos e trazer segurança para as decisões.
+              </p>
+              <p>
+                É assim que escolhi exercer a advocacia: com técnica,
+                proximidade e uma linguagem que as pessoas realmente entendam.
               </p>
             </div>
 

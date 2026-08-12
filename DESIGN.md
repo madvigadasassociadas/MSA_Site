@@ -204,7 +204,7 @@ Praticamente ausentes por decisão. Onde havia grade de cartões, hoje há lista
 Header transparente e **absoluto**, sobreposto ao hero, que rola junto e sai de cena. Links em caixa-alta 13px com entreletra de 0.15em, brancos, hover em rosa vivo. A navegação desktop só aparece a partir de **1024px**: entre 768px e 1023px ela transbordava a viewport, então tablet usa o menu hambúrguer.
 
 ### Linha de Situação (componente-assinatura)
-A peça central do site e a substituta dos cartões de área. Cada linha é um link de largura total com título em Literata, uma frase de esclarecimento em tinta fraca, o nome da área jurídica à direita e uma seta em círculo. No hover, a linha ganha fundo papel, **desliza 20px para a direita** e a seta preenche em rosa tinta.
+A peça central do site e a substituta dos cartões de área. Cada linha é um link de largura total com título em Literata, uma frase de esclarecimento em tinta fraca, o nome da área jurídica à direita e uma seta solta em rosa tinta, sem moldura. No hover, a linha ganha fundo papel, **desliza 20px para a direita** e a seta avança 6px.
 
 Cada linha abre o WhatsApp com o assunto **já preenchido**. Isso é o coração do sistema: o visitante não precisa saber o nome jurídico do próprio problema nem redigir a primeira mensagem.
 

@@ -11,7 +11,7 @@ export const site = {
     /** Para links `tel:`, para ligar de verdade, em vez de abrir o WhatsApp. */
     link: "tel:+5541995719206",
   },
-  email: "contato@madvogadasassociadas.com.br",
+  email: "m.advogadasassociadas2020@gmail.com",
   endereco: {
     linha1: "Rua São Francisco, 232, sala 1305",
     linha2: "Curitiba, CEP 80.020-080",
