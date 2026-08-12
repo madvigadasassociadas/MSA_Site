@@ -46,15 +46,6 @@ export default function Header() {
                 {link.name}
               </Link>
             ))}
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              /* Texto ameixa sobre o rosa vivo: 6,92:1. Branco daria 2,71:1. */
-              className="bg-rose text-plum-deep hover:bg-white border border-rose hover:border-white px-7 py-3 rounded-full font-bold uppercase tracking-[0.15em] text-[11px] transition-colors"
-            >
-              Solicitar Reunião
-            </a>
           </nav>
 
           {/* Mobile menu button */}
