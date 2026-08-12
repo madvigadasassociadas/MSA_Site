@@ -1,116 +1,90 @@
 import Image from "next/image";
 import Link from "next/link";
+import { site } from "@/lib/site";
 
+const AREAS = [
+  "Guarda e Alimentos",
+  "Divórcio",
+  "Medidas Protetivas",
+  "Casamento e União Estável",
+  "Sucessões (Inventário/Testamentos)",
+];
+
+const PAGINAS = [
+  { nome: "Sobre", href: "/sobre" },
+  { nome: "Áreas de Atuação", href: "/area-de-atuacao" },
+  { nome: "Contato", href: "/contato" },
+];
+
+/*
+ * Endereço, telefone e horário ficam na seção Contato, imediatamente acima.
+ * Repeti-los aqui criava a mesma informação duas vezes em 200px de rolagem.
+ */
 export default function Footer() {
   return (
-    <footer className="bg-brand-dark text-white pt-16 pb-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
-          {/* Section 1: Logo & Description */}
+    <footer className="sobre-ameixa bg-plum-deep text-on-plum">
+      <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 pt-16 pb-10">
+        <div className="grid gap-12 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,1fr)]">
           <div>
-            <div className="mb-6">
-              <Image
-                src="/wp-content/uploads/2020/02/cropped-LOGO-M-ADV.png"
-                alt="mmadvogadasassociadas logo"
-                width={200}
-                height={66}
-                className="max-w-full h-auto"
-              />
-            </div>
-            <p className="text-gray-300">
-              Advocacia para pessoas, feita por pessoas!
+            <Image
+              src="/images/brand/logo.png"
+              alt={site.marca}
+              width={200}
+              height={66}
+              className="max-w-full h-auto"
+            />
+            <p className="mt-5 text-on-plum-muted medida">
+              Advocacia para pessoas, feita por pessoas.
             </p>
+            <a
+              href={`mailto:${site.email}`}
+              className="mt-4 inline-block text-on-plum hover:text-rose transition-colors text-sm break-all"
+            >
+              {site.email}
+            </a>
           </div>
 
-          {/* Section 2: Contact Info */}
-          <div>
-            <h2 className="text-xl font-serif font-semibold mb-6 text-white">
-              Info de Contatos
-            </h2>
-            <div className="text-gray-300 space-y-2 text-sm leading-relaxed">
-              <p>Rua São Francisco, 232,</p>
-              <p>sala 1305 - Curitiba</p>
-              <p>CEP 80.020-080</p>
-              <p>Tel: 41 99571-9206</p>
-              <p>contato@madvogadasassociadas.com.br</p>
-              <p>Seg a Sex: 9.00 – 18.00</p>
-            </div>
-          </div>
-
-          {/* Section 3: Áreas de Atuação (Col 1) */}
-          <div>
-            <h2 className="text-xl font-serif font-semibold mb-6 text-white">
+          <nav aria-label="Áreas de atuação">
+            <h2 className="font-serif text-lg text-white mb-5">
               Áreas de Atuação
             </h2>
             <ul className="space-y-3 text-sm">
-              <li>
-                <Link
-                  href="/area-de-atuacao"
-                  className="text-gray-300 hover:text-brand-pink transition-colors"
-                >
-                  Guarda e Alimentos
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/area-de-atuacao"
-                  className="text-gray-300 hover:text-brand-pink transition-colors"
-                >
-                  Divórcio
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/area-de-atuacao"
-                  className="text-gray-300 hover:text-brand-pink transition-colors"
-                >
-                  Medidas Protetivas
-                </Link>
-              </li>
+              {AREAS.map((area) => (
+                <li key={area}>
+                  <Link
+                    href="/area-de-atuacao"
+                    className="text-on-plum-muted hover:text-rose transition-colors"
+                  >
+                    {area}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Section 4: Áreas de Atuação (Col 2) */}
-          <div className="lg:pt-14">
+          <nav aria-label="Páginas">
+            <h2 className="font-serif text-lg text-white mb-5">Navegar</h2>
             <ul className="space-y-3 text-sm">
-              <li>
-                <Link
-                  href="/area-de-atuacao"
-                  className="text-gray-300 hover:text-brand-pink transition-colors"
-                >
-                  Casamento
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/area-de-atuacao"
-                  className="text-gray-300 hover:text-brand-pink transition-colors"
-                >
-                  Uniões Estável
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/area-de-atuacao"
-                  className="text-gray-300 hover:text-brand-pink transition-colors"
-                >
-                  Sucessões (Inventário/Testamentos)
-                </Link>
-              </li>
+              {PAGINAS.map(({ nome, href }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="text-on-plum-muted hover:text-rose transition-colors"
+                  >
+                    {nome}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
         </div>
       </div>
 
-      {/* Footer Bottom */}
-      <div className="border-t border-[#33373b] pt-8 mt-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-brand-pink text-sm">
-            Todos Direitos Reservados © {new Date().getFullYear()}{" "}
-            mmadvogadasassociadas
-          </p>
-          <p className="text-gray-400 text-sm">
-            Powered by <strong className="text-gray-300">Shark</strong>Attack
+      <div className="border-t border-hairline-plum">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8 py-6">
+          <p className="text-on-plum-muted text-sm">
+            Todos os direitos reservados © {new Date().getFullYear()}{" "}
+            {site.marca}
           </p>
         </div>
       </div>

@@ -1,130 +1,168 @@
 import Image from "next/image";
-import { GraduationCap, Phone } from "lucide-react";
+import type { Metadata } from "next";
+import PaginaHero from "@/components/ui/PaginaHero";
+import BotaoWhatsApp from "@/components/ui/BotaoWhatsApp";
+import BotaoFlutuante from "@/components/ui/BotaoFlutuante";
+import { credenciaisCompletas, pendente } from "@/lib/content/credenciais";
+
+export const metadata: Metadata = {
+  title: "Sobre | Gláucia Miranda Pires",
+  description:
+    "Advogada de família em Curitiba há quinze anos. Como trabalho, no que acredito e o que você pode esperar.",
+};
+
+
+const PRINCIPIOS = [
+  {
+    titulo: "Poucos casos por vez",
+    texto:
+      "Direito de família não escala. Cada processo carrega uma história que precisa ser ouvida inteira, mais de uma vez. Por isso eu limito quantas causas assumo. É o que me permite responder você no mesmo dia e lembrar do seu caso sem reler a pasta.",
+  },
+  {
+    titulo: "Você fala comigo",
+    texto:
+      "Não existe intermediário. Quem atende na primeira conversa é quem vai peticionar, negociar e estar na audiência. Você não vai precisar recontar a sua história para um estagiário diferente a cada mês.",
+  },
+  {
+    titulo: "Honorários combinados antes",
+    texto:
+      "O valor é fechado por escrito antes de qualquer providência, e você sabe o que está contratando. Não trabalho com surpresa no meio do processo.",
+  },
+  {
+    titulo: "Acordo quando protege, disputa quando precisa",
+    texto:
+      "Acordo bem feito custa menos, termina mais rápido e deixa menos sequela, o que importa muito quando há filhos e as duas pessoas vão continuar se falando por anos. Mas acordo só vale quando protege você. Se a outra parte não estiver disposta a algo justo, a gente vai para o processo sem hesitar.",
+  },
+];
 
 export default function Sobre() {
-  const whatsappUrl =
-    "https://api.whatsapp.com/send?phone=5541995719206&text=Ol%C3%A1%2C%20vim%20pelo%20site%20de%20voc%C3%AAs%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es.";
-
   return (
-    <div className="flex flex-col w-full">
-      {/* Hero Section */}
-      <section className="relative py-24 lg:py-32 bg-[url('/wp-content/uploads/2022/06/pexels-pixabay-159832-2.jpg')] bg-cover bg-center bg-fixed">
-        <div className="absolute inset-0 bg-brand-dark/60"></div>
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif text-white mb-6">
-            Sobre Nós
-          </h1>
-        </div>
-      </section>
+    <>
+      <PaginaHero
+        titulo="Sobre"
+        chamada="Quinze anos advogando em direito de família deixaram uma convicção que ficou mais forte a cada ano: o que resolve um caso desses raramente é só a técnica."
+      />
 
-      {/* Intro Section */}
-      <section className="py-20 lg:py-32 bg-brand-light-bg">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="flex justify-center mb-6">
-            <div className="bg-brand-pink text-white p-4 rounded-full">
-              <GraduationCap className="w-10 h-10" />
-            </div>
-          </div>
-          <h2 className="text-3xl font-serif text-brand-dark font-bold mb-6">
-            Advogadas Qualificadas
-          </h2>
-          <p className="text-lg md:text-xl text-brand-gray-dark">
-            Acreditamos que um atendimento de excelência não poder ser rotulado
-            como diferencial e sim obrigação. Por isso nos qualificamos e
-            evoluímos diariamente no intuito de prestar o melhor serviço
-            jurídico possível aos nossos clientes.
-          </p>
-        </div>
-      </section>
-
-      {/* Lawyers Section */}
-      <section className="py-20 lg:py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col lg:flex-row gap-16 items-start">
-            {/* Gláucia */}
-            <div className="lg:w-1/3 flex flex-col items-center">
-              <div className="relative w-full max-w-md aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl mb-8">
+      {/* Retrato + trajetória */}
+      <section className="bg-canvas py-20 lg:py-28">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1fr)] gap-12 lg:gap-20 items-start">
+            <div className="surge">
+              <div className="relative aspect-[4/5] w-full max-w-sm lg:max-w-none rounded-lg overflow-hidden">
                 <Image
-                  src="/wp-content/uploads/2023/05/Imagem-do-WhatsApp-de-2023-05-18-as-11.45.513-e1684530901708.jpg"
-                  alt="Gláucia Miranda Pires"
+                  src="/images/team/glaucia-retrato.jpg"
+                  alt="Retrato de Gláucia Miranda Pires"
                   fill
+                  sizes="(max-width: 1024px) 90vw, 40vw"
                   className="object-cover"
+                  loading="eager"
                 />
               </div>
-              <h2 className="text-2xl md:text-3xl font-serif text-brand-dark font-bold text-center">
+              <h2 className="mt-7 font-serif text-2xl text-ink-strong">
                 Gláucia Miranda Pires
               </h2>
+
+              <dl className="mt-6 border-t border-hairline">
+                {credenciaisCompletas.map(({ rotulo, valor }) => (
+                  <div
+                    key={rotulo}
+                    className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3.5 border-b border-hairline"
+                  >
+                    <dt className="text-sm text-ink-muted w-28 shrink-0">
+                      {rotulo}
+                    </dt>
+                    <dd
+                      className={`text-ink-strong ${pendente(valor) ? "preencher" : ""}`}
+                    >
+                      {valor}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
-            {/* Texto Central */}
-            <div className="lg:w-1/3 flex flex-col justify-center">
-              <div className="w-12 border-t-2 border-brand-pink mb-6"></div>
-              <p className="text-brand-pink font-semibold uppercase tracking-wider mb-6">
-                Advogadas de Direito de Família Profissionais e Experientes
-              </p>
-              <h2 className="text-3xl md:text-4xl font-serif text-brand-dark mb-8">
-                Advogadas Comprometidas
-              </h2>
-              <div className="prose prose-lg text-brand-gray-dark mb-8">
+            <div className="lg:pt-4">
+              <div className="space-y-6 text-[1.05rem] lg:text-lg leading-relaxed text-ink medida">
                 <p>
-                  Antes mesmo de escutar você, estamos comprometidas em trazer
-                  nosso melhor nível técnico jurídico e humano para tratar de
-                  cada caso. A exclusividade e profissionalismo são vitais em
-                  nossa maneira de atuar e nenhum cliente sai do nosso
-                  escritório sem ter o direcionamento mais adequado possível.
+                  Comecei a advogar achando que ganhar uma causa era uma questão
+                  de argumento melhor. Levei alguns anos para entender que, em
+                  direito de família, ganhar do jeito errado também é perder.
+                </p>
+                <p>
+                  Um divórcio mal conduzido não termina na sentença. Ele
+                  continua nas festas de aniversário das crianças, nas formaturas,
+                  na sala de espera do hospital vinte anos depois. Quando existem
+                  filhos, as duas pessoas vão continuar se encontrando pelo resto
+                  da vida, e a forma como o processo foi tocado decide se esses
+                  encontros serão suportáveis.
+                </p>
+                <p>
+                  Isso não quer dizer ser branda. Quer dizer saber quando brigar.
+                  Já entrei com medida protetiva às onze da noite e já convenci
+                  cliente a aceitar acordo que parecia pouco e era muito. As duas
+                  coisas são o mesmo trabalho.
+                </p>
+                <p>
+                  Do outro lado da mesa nunca há um processo. Há alguém decidindo
+                  como vai ser o resto da própria vida, quase sempre no pior mês
+                  que já viveu. Levo isso a sério.
                 </p>
               </div>
-              <div className="w-full border-t border-gray-200 mb-8"></div>
-              <p className="text-brand-gray-dark italic font-serif text-xl border-l-4 border-brand-pink pl-6">
-                "Estratégia sem táticas é o caminho mais lento para a vitória.
-                Táticas sem estratégia são o barulho antes da derrota. Tudo
-                isso sem humanização, carrega apenas luta sem propósito."
-              </p>
-            </div>
 
-            {/* Nádia */}
-            <div className="lg:w-1/3 flex flex-col items-center">
-              <div className="relative w-full max-w-md aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl mb-8">
-                <Image
-                  src="/wp-content/uploads/2023/05/Imagem-do-WhatsApp-de-2023-05-18-as-11.45.514-e1684530936742.jpg"
-                  alt="Nádia Paula Gonçalves da Silva"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-              <h2 className="text-2xl md:text-3xl font-serif text-brand-dark font-bold text-center">
-                Nádia Paula Gonçalves da Silva
-              </h2>
+              <figure className="mt-10">
+                <blockquote className="font-serif italic text-[1.25rem] lg:text-[1.45rem] leading-snug text-ink-strong medida">
+                  &ldquo;Estratégia sem táticas é o caminho mais lento para a
+                  vitória. Táticas sem estratégia são o barulho antes da derrota.
+                  Tudo isso sem humanização carrega apenas luta sem
+                  propósito.&rdquo;
+                </blockquote>
+              </figure>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Call to Action CTA */}
-      <section className="py-20 lg:py-32 bg-brand-light-bg text-center">
-        <div className="max-w-4xl mx-auto px-4">
-          <h5 className="text-brand-pink font-semibold uppercase tracking-wider mb-2">
-            Ligue para nós...
-          </h5>
-          <h2 className="text-4xl md:text-5xl font-serif text-brand-dark mb-6">
-            41 9.9571-9206
+      {/* Como trabalho */}
+      <section className="sobre-ameixa bg-plum text-on-plum py-20 lg:py-28">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-[clamp(1.7rem,3.5vw,2.5rem)] leading-tight tracking-[-0.02em] text-white max-w-2xl">
+            Quatro coisas que você pode cobrar de mim
           </h2>
-          <div className="flex items-center justify-center my-8 text-brand-gray">
-            <div className="h-px bg-brand-gray/30 w-16"></div>
-            <span className="mx-4 font-bold text-brand-gray-dark">OU</span>
-            <div className="h-px bg-brand-gray/30 w-16"></div>
+
+          <div className="mt-14 grid gap-x-14 gap-y-12 md:grid-cols-2 border-t border-hairline-plum pt-12">
+            {PRINCIPIOS.map(({ titulo, texto }) => (
+              <div key={titulo}>
+                <h3 className="font-serif text-xl lg:text-[1.35rem] text-white">
+                  {titulo}
+                </h3>
+                <p className="mt-3 text-on-plum-muted leading-relaxed">
+                  {texto}
+                </p>
+              </div>
+            ))}
           </div>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center bg-transparent border-2 border-brand-pink text-brand-pink hover:bg-brand-pink hover:text-white px-10 py-5 rounded-full font-bold text-lg transition-all"
-          >
-            <Phone className="w-6 h-6 mr-3" />
-            Solicite uma reunião
-          </a>
         </div>
       </section>
-    </div>
+
+      <section className="bg-surface py-20 lg:py-28" id="contato">
+        <div className="max-w-6xl mx-auto px-5 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-[clamp(1.7rem,3.5vw,2.5rem)] leading-tight tracking-[-0.02em] text-ink-strong max-w-2xl">
+            Se fez sentido para você, vamos conversar
+          </h2>
+          <p className="mt-5 text-lg text-ink medida">
+            A primeira conversa não compromete você a nada. Ela serve tanto para
+            eu entender o seu caso quanto para você decidir se quer que eu cuide
+            dele.
+          </p>
+          <div className="mt-9">
+            <BotaoWhatsApp variant="zap" size="lg">
+              Quero falar sobre o meu caso
+            </BotaoWhatsApp>
+          </div>
+        </div>
+      </section>
+
+      <BotaoFlutuante />
+    </>
   );
 }

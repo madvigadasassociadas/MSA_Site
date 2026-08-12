@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
-import { DM_Serif_Display, Work_Sans } from "next/font/google";
+import { Literata, Work_Sans } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
-const dmSerifDisplay = DM_Serif_Display({
-  weight: ["400"],
-  variable: "--font-dm-serif",
+const literata = Literata({
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-literata",
   subsets: ["latin"],
 });
 
@@ -17,7 +18,7 @@ const workSans = Work_Sans({
 
 export const metadata: Metadata = {
   title: "Advocacia Especializada - mmadvogadasassociadas",
-  description: "Advocacia para pessoas, feita por pessoas. Nós nos importamos!",
+  description: "Advocacia para pessoas",
 };
 
 export default function RootLayout({
@@ -28,7 +29,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-BR"
-      className={`${dmSerifDisplay.variable} ${workSans.variable} h-full antialiased`}
+      className={`${literata.variable} ${workSans.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
         <Header />

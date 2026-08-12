@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-08-12T00:00:00.000Z",
+  "title": "Design System: Gláucia Miranda Pires",
+  "extensions": {
+    "colorMeta": {
+      "plum": {
+        "role": "primary",
+        "displayName": "Ameixa Profundo",
+        "canonical": "oklch(0.229 0.031 12)",
+        "tonalRamp": ["#150a0d", "#1c0e12", "#2b161b", "#4a3036", "#6a585c", "#9c878c", "#c9b7bb", "#f0e6e8"]
+      },
+      "plum-deep": {
+        "role": "primary",
+        "displayName": "Ameixa Noturno",
+        "canonical": "oklch(0.185 0.026 12)",
+        "tonalRamp": ["#0f070a", "#1c0e12", "#2b161b", "#40272d", "#61494f", "#8f7378", "#bfa9ae", "#ede3e5"]
+      },
+      "rose": {
+        "role": "secondary",
+        "displayName": "Rosa Vivo",
+        "canonical": "oklch(0.72 0.17 5)",
+        "tonalRamp": ["#3d0c1e", "#5e142f", "#8d1745", "#a81e52", "#d4426f", "#ff6a97", "#ff9cba", "#ffd4e0"]
+      },
+      "rose-ink": {
+        "role": "secondary",
+        "displayName": "Rosa Tinta",
+        "canonical": "oklch(0.45 0.17 8)",
+        "tonalRamp": ["#33081a", "#520f2a", "#73143b", "#8d1745", "#a81e52", "#c94a76", "#e58aa6", "#f6cfdb"]
+      },
+      "zap": {
+        "role": "tertiary",
+        "displayName": "Verde Recado",
+        "canonical": "oklch(0.47 0.12 155)",
+        "tonalRamp": ["#03210f", "#05391b", "#08582a", "#0a6b33", "#118a45", "#1cb35d", "#5fd68f", "#b7f0cd"]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas Rosado",
+        "canonical": "oklch(0.966 0.006 349)",
+        "tonalRamp": ["#241416", "#3d2c30", "#6a585c", "#9c878c", "#c9b7bb", "#e7dbde", "#f9f4f5", "#ffffff"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "oklch(0.33 0.02 12)",
+        "tonalRamp": ["#150c0e", "#241416", "#3d2c30", "#584449", "#6a585c", "#9c878c", "#c9b7bb", "#e7dbde"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Somente o h1 do hero. Um por página."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Títulos de seção."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Títulos de bloco, linhas de situação, passos do processo."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Corpo de texto, sempre limitado a 68ch pela utilitária .medida."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Rótulos de formulário, rubricas de credenciais, nomes de área."
+      }
+    },
+    "shadows": [
+      {
+        "name": "botao-repouso",
+        "value": "0 1px 2px rgba(0,0,0,0.05)",
+        "purpose": "Matéria mínima no CTA, sem descolar da superfície."
+      },
+      {
+        "name": "flutuante",
+        "value": "0 6px 24px -6px rgba(28,14,18,0.55)",
+        "purpose": "Única sombra pronunciada do sistema. Só o botão flutuante, que de fato paira sobre o conteúdo."
+      },
+      {
+        "name": "foco",
+        "value": "outline: 2px solid #a81e52; outline-offset: 3px",
+        "purpose": "Anel de foco obrigatório. Vira rosa vivo dentro de .sobre-ameixa."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Padrão para hover e transições de estado."
+      },
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Movimentos mais longos."
+      },
+      {
+        "name": "surgir",
+        "value": "@keyframes surgir { from { transform: translateY(18px) } to { transform: none } }",
+        "purpose": "Revelação por rolagem via animation-timeline: view(). NUNCA toca em opacity: fora do range a seção sairia em branco."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botão WhatsApp",
+      "kind": "button",
+      "refersTo": "button-zap",
+      "description": "CTA de conversão. Verde escurecido para passar contraste com branco (6,64:1).",
+      "html": "<a class=\"ds-btn-zap\" href=\"#\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>Quero falar sobre o meu caso</a>",
+      "css": ".ds-btn-zap { display: inline-flex; align-items: center; gap: 12px; background: #0a6b33; color: #fff; padding: 16px 32px; border-radius: 9999px; font-family: 'Work Sans', system-ui, sans-serif; font-weight: 500; font-size: 1rem; text-decoration: none; box-shadow: 0 1px 2px rgba(0,0,0,0.05); transition: background-color .2s cubic-bezier(.25,1,.5,1), transform .2s cubic-bezier(.25,1,.5,1); } .ds-btn-zap:hover { background: #08582a; transform: translateY(-2px); } .ds-btn-zap:focus-visible { outline: 2px solid #a81e52; outline-offset: 3px; }"
+    },
+    {
+      "name": "Botão do Header",
+      "kind": "button",
+      "refersTo": "button-header",
+      "description": "Único lugar do sistema onde o rosa vivo é fundo. Texto ameixa profundo (6,92:1); com branco daria 2,71:1 e reprovaria.",
+      "html": "<a class=\"ds-btn-header\" href=\"#\">Solicitar Reunião</a>",
+      "css": ".ds-btn-header { display: inline-block; background: #ff6a97; color: #1c0e12; border: 1px solid #ff6a97; padding: 12px 28px; border-radius: 9999px; font-family: 'Work Sans', system-ui, sans-serif; font-weight: 700; font-size: 11px; text-transform: uppercase; letter-spacing: .15em; text-decoration: none; transition: background-color .2s, border-color .2s; } .ds-btn-header:hover { background: #fff; border-color: #fff; } .ds-btn-header:focus-visible { outline: 2px solid #ff6a97; outline-offset: 3px; }"
+    },
+    {
+      "name": "Linha de Situação",
+      "kind": "custom",
+      "refersTo": "linha-situacao",
+      "description": "Componente-assinatura. Substitui a grade de cartões de área. Abre o WhatsApp com o assunto já preenchido.",
+      "html": "<a class=\"ds-situacao\" href=\"#\"><span class=\"ds-situacao-txt\"><strong>Quero me separar ou me divorciar</strong><em>Consensual ou litigioso, com ou sem filhos, com ou sem bens a partilhar.</em></span><span class=\"ds-situacao-fim\"><span class=\"ds-situacao-area\">Divórcio</span><span class=\"ds-situacao-seta\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></span></span></a>",
+      "css": ".ds-situacao { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid #e7dbde; text-decoration: none; transition: padding-left .3s cubic-bezier(.25,1,.5,1), background-color .3s cubic-bezier(.25,1,.5,1); } .ds-situacao:hover { background: #fff; padding-left: 28px; } .ds-situacao-txt strong { display: block; font-family: Literata, Georgia, serif; font-weight: 400; font-size: 1.6rem; line-height: 1.3; color: #241416; transition: color .3s; } .ds-situacao:hover .ds-situacao-txt strong { color: #a81e52; } .ds-situacao-txt em { display: block; margin-top: 8px; font-family: 'Work Sans', system-ui, sans-serif; font-style: normal; font-size: 1.02rem; color: #6a585c; } .ds-situacao-fim { display: flex; align-items: center; gap: 24px; } .ds-situacao-area { font-family: 'Work Sans', system-ui, sans-serif; font-size: .875rem; color: #6a585c; white-space: nowrap; } .ds-situacao-seta { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 9999px; border: 1px solid #e7dbde; color: #a81e52; transition: transform .3s cubic-bezier(.25,1,.5,1), background-color .3s, border-color .3s; } .ds-situacao:hover .ds-situacao-seta { background: #a81e52; border-color: #a81e52; color: #fff; transform: translateX(4px); } .ds-situacao:focus-visible { outline: 2px solid #a81e52; outline-offset: 3px; }"
+    },
+    {
+      "name": "Campo de Formulário",
+      "kind": "input",
+      "refersTo": "input-campo",
+      "description": "Filete de 1px, foco em rosa tinta. Placeholder em tinta fraca, que atinge os mesmos 4,5:1 do corpo.",
+      "html": "<label class=\"ds-label\" for=\"ds-i\">O que está acontecendo?</label><textarea class=\"ds-input\" id=\"ds-i\" rows=\"3\" placeholder=\"Escreva com as suas palavras. Não precisa organizar nada.\"></textarea>",
+      "css": ".ds-label { display: block; margin-bottom: 8px; font-family: 'Work Sans', system-ui, sans-serif; font-size: .875rem; font-weight: 500; color: #241416; } .ds-input { width: 100%; padding: 12px 16px; border: 1px solid #e7dbde; border-radius: 8px; background: #fff; color: #3d2c30; font-family: 'Work Sans', system-ui, sans-serif; font-size: 1rem; resize: vertical; transition: border-color .2s, box-shadow .2s; } .ds-input::placeholder { color: #6a585c; } .ds-input:focus { outline: none; border-color: #a81e52; box-shadow: 0 0 0 1px #a81e52; }"
+    },
+    {
+      "name": "Passo do Processo",
+      "kind": "card",
+      "refersTo": "linha-situacao",
+      "description": "Os quatro passos usam gap de 1px sobre filete-ameixa, virando um bloco único dividido em vez de quatro cartões soltos.",
+      "html": "<div class=\"ds-passos\"><div class=\"ds-passo\"><span class=\"ds-passo-n\">01</span><h4>Você manda uma mensagem</h4><p>Pelo WhatsApp, na hora que der. Conte o que está acontecendo com as suas palavras.</p></div><div class=\"ds-passo\"><span class=\"ds-passo-n\">02</span><h4>Conversamos sobre o seu caso</h4><p>No escritório, no centro de Curitiba, ou por vídeo.</p></div></div>",
+      "css": ".ds-passos { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #4a3036; border-radius: 8px; overflow: hidden; } .ds-passo { background: #2b161b; padding: 32px; } .ds-passo-n { font-family: Literata, Georgia, serif; font-size: 2.25rem; line-height: 1; color: #ff6a97; } .ds-passo h4 { margin: 24px 0 0; font-family: Literata, Georgia, serif; font-weight: 400; font-size: 1.35rem; line-height: 1.3; color: #fff; } .ds-passo p { margin: 12px 0 0; font-family: 'Work Sans', system-ui, sans-serif; font-size: .97rem; line-height: 1.6; color: #bfa9ae; }"
+    },
+    {
+      "name": "Botão Flutuante",
+      "kind": "custom",
+      "refersTo": "button-zap",
+      "description": "Círculo de 56px. Some sobre o hero e sobre o fechamento da página. Quando oculto recebe pointer-events none, tabIndex -1 e aria-hidden.",
+      "html": "<a class=\"ds-fab\" href=\"#\" aria-label=\"Falar sobre o meu caso no WhatsApp\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg></a>",
+      "css": ".ds-fab { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 9999px; background: #0a6b33; color: #fff; box-shadow: 0 6px 24px -6px rgba(28,14,18,.55); transition: background-color .3s cubic-bezier(.25,1,.5,1), transform .3s cubic-bezier(.25,1,.5,1); } .ds-fab:hover { background: #08582a; transform: scale(1.05); } .ds-fab:focus-visible { outline: 2px solid #a81e52; outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "O consultório, não o escritório",
+    "overview": "Este sistema foi desenhado a partir de uma cena concreta: onze da noite, no celular, deitada na cama depois de uma briga, decidindo se procura uma advogada amanhã. Quem chega aqui está em divórcio, disputa de guarda, situação de violência ou inventário. Não está comparando fornecedores: está com medo. Cada decisão visual responde a isso.\n\nA referência não é como escritórios de advocacia se apresentam, e sim como uma boa terapeuta ou obstetra se apresenta. Calor sem infantilidade, autoridade sem intimidação. O corpo da página é claro e aberto porque texto denso sobre fundo escuro cansa quem já está exausto; as pontas são ameixa profundo porque abertura e fechamento precisam de gravidade.\n\nO sistema rejeita explicitamente: azul-marinho com dourado, o creme editorial com serifada display em itálico, grades de cartões idênticos e numeração 01/02/03 como andaime de seção.",
+    "keyCharacteristics": [
+      "Ameixa profundo como cor comprometida, carregando seções inteiras, nunca só overlay",
+      "Serifada humanista de leitura longa, não serifada de capa de revista",
+      "Listas tipográficas com filete no lugar de cartões",
+      "Contraste verificado por script antes de qualquer componente",
+      "Movimento que nunca controla visibilidade"
+    ],
+    "rules": [
+      {
+        "name": "A Regra dos Dois Rosas",
+        "body": "O rosa vivo e o rosa tinta não são intercambiáveis. Rosa vivo sobre fundo claro é proibido: dá 2,71:1 e reprova em qualquer tamanho de texto. Sobre claro, sempre rosa tinta. Sobre ameixa, sempre rosa vivo.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Contraste Verificado",
+        "body": "Nenhuma combinação de cor entra no código sem passar por um verificador. Corpo de texto exige 4,5:1; texto grande, 3:1. 'Parece legível' não é aprovação.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Bege Proibido",
+        "body": "Nunca tingir um neutro claro em direção ao quente genérico (matiz 40 a 100, croma abaixo de 0,06). O canvas é rosado porque puxa para a matiz da marca.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra da Medida",
+        "body": "Todo parágrafo de leitura corrida usa .medida (68ch). Texto que atravessa 1440px sem trava é ilegível, por mais bonito que seja o tipo.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra da Rubrica Única",
+        "body": "Rubricas em caixa-alta com entreletra larga acima de cada seção são andaime de IA. Existe uma no site inteiro. Repetir o padrão como gramática de seção é proibido.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra do Travessão",
+        "body": "Travessões e meias-riscas estão banidos de toda a copy, inclusive títulos de aba, endereços, horários, comentários de código e URLs codificadas. Se uma frase pede travessão, ela pede ponto final.",
+        "section": "typography"
+      },
+      {
+        "name": "A Regra da Camada Tonal",
+        "body": "Para separar duas seções, mude a superfície (canvas para papel para ameixa) ou ponha um filete. Não empilhe sombra.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do usar rosa tinta (#a81e52) para qualquer texto ou ícone rosa sobre fundo claro.",
+      "Do rodar o verificador de contraste antes de introduzir qualquer par de cores novo.",
+      "Do separar seções por camada tonal (canvas, papel, ameixa) e filete de 1px.",
+      "Do limitar todo parágrafo corrido a .medida (68ch).",
+      "Do dar aria-hidden, tabIndex -1 e pointer-events none a qualquer elemento visualmente oculto mas presente no DOM.",
+      "Do manter os depoimentos literalmente como o cliente escreveu.",
+      "Do marcar conteúdo pendente com [PREENCHER] e a classe .preencher."
+    ],
+    "donts": [
+      "Don't usar rosa vivo (#ff6a97) como texto sobre fundo claro. São 2,71:1 e reprova.",
+      "Don't animar opacity ou visibility em revelação por rolagem: com animation-timeline view(), a seção sai em branco em screenshot, impressão e leitor headless.",
+      "Don't voltar com grades de cartões idênticos para representar áreas de atuação.",
+      "Don't numerar seções com 01/02/03 como andaime.",
+      "Don't usar travessão ou meia-risca em lugar nenhum, inclusive comentários e URLs.",
+      "Don't usar faixa lateral colorida (border-left maior que 1px) como acento.",
+      "Don't pôr formulário que não envia.",
+      "Don't repetir endereço, telefone e horário a menos de uma tela de distância.",
+      "Don't escrever número de telefone solto no código."
+    ]
+  }
+}
