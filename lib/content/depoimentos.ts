@@ -2,7 +2,6 @@ export type Depoimento = {
   nome: string;
   local?: string;
   texto: string;
-  imagem?: string;
   /**
    * true quando o cliente escreveu se referindo a duas advogadas
    * ("as Dras.", "ambas", "elas"). Todos os depoimentos herdados são assim.
@@ -11,13 +10,17 @@ export type Depoimento = {
   mencionaDuasAdvogadas: boolean;
 };
 
+/*
+ * Sem campo de foto por decisão: os avatares que vieram do site antigo eram
+ * thumbnails de 32px com nome `unnamed.png`, a assinatura de foto de perfil
+ * do Google Reviews. Rosto de pessoa real sem permissão clara não entra.
+ */
 export const depoimentos: Depoimento[] = [
   {
     nome: "Sérgio Carvalho",
     local: "Curitiba",
     texto:
       "Eu literalmente acreditava que o meu caso estava praticamente perdido antes de conhecer as Dras. Sou imensamente grato por todo o cuidado e atenção que elas dedicaram ao meu processo e mudando assim, toda a minha realidade.",
-    imagem: "/images/depoimentos/sergio-carvalho.jpg",
     mencionaDuasAdvogadas: true,
   },
   {
@@ -36,13 +39,11 @@ export const depoimentos: Depoimento[] = [
     nome: "Bruno Lima",
     texto:
       "As Dras. são muito competentes, atenciosas e esclarecedoras no atendimento ao cliente. Transparência e dinamismo na solução do meu caso. Muito satisfeito!",
-    imagem: "/images/depoimentos/bruno-lima.png",
     mencionaDuasAdvogadas: true,
   },
   {
     nome: "Samuel Bombílio",
     texto: "Recomendo, super atenciosas e ótimas profissionais.",
-    imagem: "/images/depoimentos/samuel-bombilio.png",
     mencionaDuasAdvogadas: true,
   },
   {
@@ -53,7 +54,7 @@ export const depoimentos: Depoimento[] = [
   },
 ];
 
-/** Nenhum depoimento herdado fala de uma advogada só. Ver nota no README da seção. */
+/** Nenhum depoimento herdado fala de uma advogada só. */
 export const depoimentosNoSingular = depoimentos.filter(
   (d) => !d.mencionaDuasAdvogadas
 );

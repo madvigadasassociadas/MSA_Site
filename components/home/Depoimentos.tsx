@@ -1,39 +1,17 @@
-import Image from "next/image";
-import { depoimentos, type Depoimento } from "@/lib/content/depoimentos";
+import { depoimentos } from "@/lib/content/depoimentos";
 
 /*
  * Todos os depoimentos herdados foram escritos quando o escritório tinha duas
  * advogadas ("as Dras.", "ambas", "elas"). São palavras de clientes reais e
  * não podem ser reescritas, então a seção fala do ESCRITÓRIO, e assim o plural
- * continua verdadeiro. Ver nota entregue à Gláucia sobre substituí-los.
+ * continua verdadeiro.
+ *
+ * Sem foto de rosto: os avatares herdados eram thumbnails de 32px vindos das
+ * avaliações do Google, ou seja, rosto de gente real usado sem permissão clara.
+ * Aqui vale só o nome de quem assinou.
  */
-
 const [destaque, ...demais] = depoimentos;
 const secundarios = demais.slice(0, 3);
-
-function Avatar({ d, tamanho }: { d: Depoimento; tamanho: number }) {
-  if (d.imagem) {
-    return (
-      <Image
-        src={d.imagem}
-        alt=""
-        width={tamanho}
-        height={tamanho}
-        className="rounded-full object-cover shrink-0"
-        style={{ width: tamanho, height: tamanho }}
-      />
-    );
-  }
-  return (
-    <span
-      aria-hidden="true"
-      className="grid place-items-center rounded-full bg-rose-ink/10 text-rose-ink font-medium shrink-0"
-      style={{ width: tamanho, height: tamanho }}
-    >
-      {d.nome.charAt(0)}
-    </span>
-  );
-}
 
 export default function Depoimentos() {
   return (
@@ -48,18 +26,9 @@ export default function Depoimentos() {
           <blockquote className="font-serif text-[clamp(1.4rem,3.2vw,2.1rem)] leading-[1.35] tracking-[-0.01em] text-ink-strong">
             &ldquo;{destaque.texto}&rdquo;
           </blockquote>
-          <figcaption className="mt-7 flex items-center gap-4">
-            <Avatar d={destaque} tamanho={48} />
-            <span>
-              <span className="block font-medium text-ink-strong">
-                {destaque.nome}
-              </span>
-              {destaque.local && (
-                <span className="block text-sm text-ink-muted">
-                  {destaque.local}
-                </span>
-              )}
-            </span>
+          <figcaption className="mt-7 text-ink-muted">
+            <span className="font-medium text-ink-strong">{destaque.nome}</span>
+            {destaque.local && <span>, {destaque.local}</span>}
           </figcaption>
         </figure>
 
@@ -69,12 +38,9 @@ export default function Depoimentos() {
               <p className="text-ink leading-relaxed flex-grow">
                 &ldquo;{d.texto}&rdquo;
               </p>
-              <div className="mt-6 flex items-center gap-3">
-                <Avatar d={d} tamanho={36} />
-                <span className="text-sm font-medium text-ink-strong">
-                  {d.nome}
-                </span>
-              </div>
+              <p className="mt-5 text-sm font-medium text-ink-strong">
+                {d.nome}
+              </p>
             </li>
           ))}
         </ul>
