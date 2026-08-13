@@ -30,7 +30,7 @@ export default function Footer() {
               src="/images/brand/logo.png"
               alt={site.marca}
               width={200}
-              height={66}
+              height={45}
               className="max-w-full h-auto"
             />
             <p className="mt-5 text-on-plum-muted medida">

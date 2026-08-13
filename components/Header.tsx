@@ -29,7 +29,7 @@ export default function Header() {
                 src="/images/brand/logo.png"
                 alt={site.marca}
                 width={220}
-                height={73}
+                height={49}
                 loading="eager"
               />
             </Link>
