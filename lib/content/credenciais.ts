@@ -15,14 +15,10 @@ export const credenciais: Credencial[] = [
   },
 ];
 
-/** Versão estendida da página Sobre. */
-export const credenciaisCompletas: Credencial[] = [
-  ...credenciais.slice(0, 3),
-  { rotulo: "Associações", valor: "[PREENCHER: IBDFAM ou outras, se houver]" },
-  {
-    rotulo: "Atuação",
-    valor: "Direito de Família/Sucessões e Direito Empresarial",
-  },
-];
+/**
+ * A página Sobre usa a mesma lista da home. A linha de associações foi
+ * removida por não haver filiação a declarar.
+ */
+export const credenciaisCompletas: Credencial[] = credenciais;
 
 export const pendente = (valor: string) => valor.includes("[PREENCHER");

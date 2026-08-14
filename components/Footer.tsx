@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/lib/site";
 
+/* Cada item cai na âncora da sua área, em vez de todos irem para o topo. */
 const AREAS = [
-  "Guarda e Alimentos",
-  "Divórcio",
-  "Medidas Protetivas",
-  "Casamento e União Estável",
-  "Sucessões (Inventário/Testamentos)",
+  { nome: "Divórcio", href: "/area-de-atuacao#familia" },
+  { nome: "Guarda e Alimentos", href: "/area-de-atuacao#familia" },
+  { nome: "Medidas Protetivas", href: "/area-de-atuacao#familia" },
+  { nome: "Casamento e União Estável", href: "/area-de-atuacao#familia" },
+  { nome: "Inventário e Testamentos", href: "/area-de-atuacao#sucessoes" },
+  { nome: "Direito Empresarial", href: "/area-de-atuacao#empresarial" },
 ];
 
 const PAGINAS = [
@@ -49,13 +51,13 @@ export default function Footer() {
               Áreas de Atuação
             </h2>
             <ul className="space-y-3 text-sm">
-              {AREAS.map((area) => (
-                <li key={area}>
+              {AREAS.map(({ nome, href }) => (
+                <li key={nome}>
                   <Link
-                    href="/area-de-atuacao"
+                    href={href}
                     className="text-on-plum-muted hover:text-rose transition-colors"
                   >
-                    {area}
+                    {nome}
                   </Link>
                 </li>
               ))}
